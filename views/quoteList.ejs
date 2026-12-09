@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Quotes</title>
+</head>
+<body>
+
+<h1>Update/Delete Quotes</h1>
+
+<% quotes.forEach((quote) => { %>
+
+  <article>
+    <p>
+      <strong>"<%= quote.quote %>"</strong>
+    </p>
+
+    <p>
+      Author:
+      <%= quote.firstName %> <%= quote.lastName %>
+    </p>
+
+    <p>
+      Category: <%= quote.category %>
+      |
+      Likes: <%= quote.likes %>
+    </p>
+
+    <a href="/quote/edit?quoteId=<%= quote.quoteId %>">
+      UPDATE
+    </a>
+
+    <a href="/quote/delete?quoteId=<%= quote.quoteId %>">
+      DELETE
+    </a>
+  </article>
+
+  <hr>
+
+<% }) %>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Edit Author</title>
+</head>
+<body>
+
+<h1>Updating Author Data</h1>
+
+<form method="POST" action="/author/edit">
+
+  <input
+    type="hidden"
+    name="authorId"
+    value="<%= authorInfo[0].authorId %>"
+  >
+
+  First Name:
+  <input
+    type="text"
+    name="fName"
+    value="<%= authorInfo[0].firstName %>"
+    required
+  >
+  <br><br>
+
+  Last Name:
+  <input
+    type="text"
+    name="lName"
+    value="<%= authorInfo[0].lastName %>"
+    required
+  >
+  <br><br>
+
+  Date of Birth:
+  <input
+    type="date"
+    name="dob"
+    value="<%= authorInfo[0].dobISO %>"
+    required
+  >
+  <br><br>
+
+  Date of Death:
+  <input
+    type="date"
+    name="dod"
+    value="<%= authorInfo[0].dodISO || '' %>"
+  >
+  <br><br>
+
+  Sex:
+  <label>
+    <input
+      type="radio"
+      name="sex"
+      value="M"
+      <%= authorInfo[0].sex === "M" ? "checked" : "" %>
+      required
+    >
+    Male
+  </label>
+
+  <label>
+    <input
+      type="radio"
+      name="sex"
+      value="F"
+      <%= authorInfo[0].sex === "F" ? "checked" : "" %>
+    >
+    Female
+  </label>
+  <br><br>
+
+  Profession:
+  <input
+    type="text"
+    name="profession"
+    value="<%= authorInfo[0].profession %>"
+    required
+  >
+  <br><br>
+
+  Country:
+  <input
+    type="text"
+    name="country"
+    value="<%= authorInfo[0].country %>"
+    required
+  >
+  <br><br>
+
+  Portrait URL:
+  <input
+    type="url"
+    name="portrait"
+    value="<%= authorInfo[0].portrait %>"
+    required
+  >
+  <br><br>
+
+  Biography:
+  <br>
+  <textarea name="biography" rows="6" cols="60" required><%= authorInfo[0].biography %></textarea>
+  <br><br>
+
+  <button type="submit">Update Author</button>
+
+</form>
+
+<br>
+<a href="/authors">Back to Authors</a>
+
+</body>
+</html>

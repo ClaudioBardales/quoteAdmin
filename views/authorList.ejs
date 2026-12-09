@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Authors</title>
+</head>
+<body>
+
+<h1>Update/Delete Authors</h1>
+
+<% authors.forEach((author) => { %>
+
+  <p>
+    <a href="/author/edit?authorId=<%= author.authorId %>">
+      UPDATE
+    </a>
+
+    <a href="/author/delete?authorId=<%= author.authorId %>">
+      DELETE
+    </a>
+
+    <strong>
+      <%= author.firstName %> <%= author.lastName %>
+    </strong>
+  </p>
+
+<% }) %>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>

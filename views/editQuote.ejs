@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Edit Quote</title>
+</head>
+<body>
+
+<h1>Updating Quote Data</h1>
+
+<form method="POST" action="/quote/edit">
+
+  <input
+    type="hidden"
+    name="quoteId"
+    value="<%= quoteInfo[0].quoteId %>"
+  >
+
+  Quote:
+  <br>
+  <textarea name="quote" rows="5" cols="60" required><%= quoteInfo[0].quote %></textarea>
+  <br><br>
+
+  Author:
+  <select name="authorId" required>
+    <% authors.forEach((author) => { %>
+      <option
+        value="<%= author.authorId %>"
+        <%= author.authorId === quoteInfo[0].authorId ? "selected" : "" %>
+      >
+        <%= author.firstName %> <%= author.lastName %>
+      </option>
+    <% }) %>
+  </select>
+  <br><br>
+
+  Category:
+  <input
+    type="text"
+    name="category"
+    value="<%= quoteInfo[0].category %>"
+    required
+  >
+  <br><br>
+
+  Likes:
+  <input
+    type="number"
+    name="likes"
+    min="0"
+    value="<%= quoteInfo[0].likes %>"
+    required
+  >
+  <br><br>
+
+  <button type="submit">Update Quote</button>
+
+</form>
+
+<br>
+<a href="/quotes">Back to Quotes</a>
+
+</body>
+</html>

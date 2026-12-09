@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Add Author</title>
+</head>
+<body>
+
+<h1>Adding a New Author</h1>
+
+<% if (typeof message !== "undefined") { %>
+  <h3><%= message %></h3>
+<% } %>
+
+<form method="POST" action="/author/new">
+
+  First Name:
+  <input type="text" name="fName" required>
+  <br><br>
+
+  Last Name:
+  <input type="text" name="lName" required>
+  <br><br>
+
+  Date of Birth:
+  <input type="date" name="birthDate" required>
+  <br><br>
+
+  Date of Death:
+  <input type="date" name="deathDate">
+  <br><br>
+
+  Sex:
+  <label>
+    <input type="radio" name="sex" value="M" required>
+    Male
+  </label>
+
+  <label>
+    <input type="radio" name="sex" value="F">
+    Female
+  </label>
+  <br><br>
+
+  Profession:
+  <input type="text" name="profession" required>
+  <br><br>
+
+  Country:
+  <input type="text" name="country" required>
+  <br><br>
+
+  Portrait URL:
+  <input type="url" name="portrait" required>
+  <br><br>
+
+  Biography:
+  <br>
+  <textarea name="biography" rows="5" cols="50" required></textarea>
+  <br><br>
+
+  <button type="submit">Add Author</button>
+
+</form>
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>
